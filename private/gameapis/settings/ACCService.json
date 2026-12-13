@@ -1,0 +1,17 @@
+{
+    "FFlagDebugLocalACCServerConnection": "False",
+	"FFlagACCSupportCloudEdit": "True",
+	"FFlagEnableModuleScriptLoadingOnACC": "False",
+	"FFlagFindRightGripAttachment": "False",
+	"DFFlagScriptExecutionContextApi": "True",
+	"DFFlagCleanUpInterpolationTimestamps": "False",
+	"DFFlagMinMaxDistanceEnabled": "True",
+	"DFFlagUseStarterPlayerCharacter": "True",
+	"DFFlagUseStarterPlayerCharacterScripts": "True",
+	"DFFlagUseStarterPlayerHumanoid": "True",
+	"DFFlagAccessoriesAndAttachments": "True",
+	"DFFlagAllowHideHudShortcut": "True",
+	"DFFlagAnimationAllowProdUrls": "True",
+	"DFFlagAnimationFailedToLoadContext": "True",
+	"DFFlagPhysicsFPSTimerFix": "True"
+}
