@@ -10,7 +10,7 @@
 	$place_id = 0;
 	$universe_id = 0;
 	$creatorid = 0;
-	$character_fetch_url = "{scheme}://{domain}/Asset/CharacterFetch.ashx?userId=1&placeId=0";
+	$character_fetch_url = "{scheme}://{gamedomain}/Asset/CharacterFetch.ashx?userId=1&placeId=0";
 
 	if(SESSION) {
 		$user = SESSION->user;

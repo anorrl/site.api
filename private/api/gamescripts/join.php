@@ -27,17 +27,17 @@
 	$unknown = is_null($user);
 	$game_id = "00000000-0000-0000-0000-000000000000";
 	$ping_url = "";
-	$character_fetch_url = "{scheme}://{domain}/Asset/CharacterFetch.ashx?userId=1&placeId=0";
+	$character_fetch_url = "http://{gamedomain}/Asset/CharacterFetch.ashx?userId=1&placeId=0";
 	$chatfont = "ComicSans";
 
-	$debug = !ClientDetector::IsStudio() && false;
+	$debug = !ClientDetector::IsStudio() && true;
 	if($debug) {
 		$place_chat_type = "ClassicAndBubble";
 		$user_id = rand(1,1818);
 		$user_name .= strval($user_id);
 		$user_ticket = md5(rand());
 		$session_id = md5(rand());
-		$place_id = 1818;
+		$place_id = 5;
 		$universe_id = 1;
 	}
 
@@ -65,7 +65,7 @@
 			$place_creator_id = $place->creator->id;
 			$unknown = false;
 			$game_id = $serverDetails->jobid;
-			$ping_url = "{scheme}://{domain}/Game/GamerPinger.ashx?serverID={$serverDetails->id}&jobID={$game_id}";
+			$ping_url = "http://{gamedomain}/Game/GamerPinger.ashx?serverID={$serverDetails->id}&jobID={$game_id}";
 			$place_chat_type = $place->chat_option->internallabel();
 			$character_fetch_url = $player->getCharacterFetchURL();
 		}
@@ -83,14 +83,14 @@
 		"ClientTicket" => $user_ticket,
 		"GameId" => $game_id,
 		"PlaceId" => $place_id,
-		"BaseUrl" => "{scheme}://{domain}/",
+		"BaseUrl" => "http://{domain}/",
 		"ChatStyle" => $place_chat_type,
 		"CreatorId" => $place_creator_id,
 		"CreatorTypeEnum" => "User",
 		"MembershipType" => "None", // maybe
 		"AccountAge" => $user_age,
 		"CookieStoreEnabled" => true,
-		"IsANORRLPlace" => $anorrl_place,
+		"IsRobloxPlace" => $anorrl_place,
 		"GenerateTeleportJoin" => false,
 		"SessionId" => $session_id,
 		"UniverseId" => (int)$universe_id,

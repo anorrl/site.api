@@ -1,7 +1,7 @@
 pcall(function() game:GetService("Players"):SetBuildUserPermissionsUrl("{scheme}://{domain}/Game/BuildActionPermissionCheck.ashx?assetId=0&userId=%d&isSolo=true") end)
 
 local addedBuildTools = false
-local screenGui = game:GetService("CoreGui"):FindFirstChild("RobloxGui")
+local screenGui = game:GetService("CoreGui"):FindFirstChild("ANORRLGui")
 
 function doVisit()
 	message.Text = "Loading Game"
@@ -31,7 +31,7 @@ if not addedBuildTools then
 	local playerName = Instance.new("StringValue")
 	playerName.Name = "PlayerName"
 	playerName.Value = player.Name
-	playerName.RobloxLocked = true
+	playerName.ANORRLLocked = true
 	playerName.Parent = screenGui
 				
 	pcall(function() game:GetService("ScriptContext"):AddCoreScript(59431535,screenGui,"BuildToolsScript") end)

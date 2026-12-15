@@ -33,7 +33,7 @@
 		errorOut(1);
 
 	function createResponse(GameServer $server, GameSession $session) {
-		$domain = CONFIG->domain;
+		$domain = "api.".CONFIG->baseurl;
 		$scheme = CONFIG->prefer_https ? "https" : "http";
 		$arbiter_pub_ip = CONFIG->arbiter->location->public;
 

@@ -3,7 +3,7 @@
 	"DFFlagPersistenceCurlCookies": "True",
 	"FFlagSetCoreMoveChat": "True",
 	"FFlagDebugSSAOForce": "True",
-	"FFlagDebugLocalACCServerConnection": "False",
+	"FFlagDebugLocalRccServerConnection": "False",
 	"FFlagUseOldPhysicsForFunny": "False",
 	"DFFlagEnableRetinaOnTypesetters": "True",
 	"DFFlagJobCyclicExecutiveRendering": "False",

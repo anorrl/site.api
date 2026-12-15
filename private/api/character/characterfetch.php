@@ -5,7 +5,7 @@
     // dont cache this shit!
     disable_cache();
 
-	$domain = CONFIG->domain;
+	$domain = "assetgame.".CONFIG->baseurl;
 	$scheme = CONFIG->prefer_https ? "https" : "http";
 
     if(isset($_GET['assetId'])): ?>
