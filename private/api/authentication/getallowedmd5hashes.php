@@ -10,7 +10,8 @@
 
 	echo strtolower(json_encode([
 		"data" => [
-			$hash
+			$hash,
+			"F3422DEA4B50B79A33A10EB507E5184E"
 		]
 	]));
 ?>

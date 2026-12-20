@@ -1,4 +1,4 @@
-pcall(function() game:GetService("Players"):SetBuildUserPermissionsUrl("{scheme}://{domain}/Game/BuildActionPermissionCheck.ashx?assetId=0&userId=%d&isSolo=true") end)
+pcall(function() game:GetService("Players"):SetBuildUserPermissionsUrl("{scheme}://{gamedomain}/Game/BuildActionPermissionCheck.ashx?assetId=0&userId=%d&isSolo=true") end)
 
 local addedBuildTools = false
 local screenGui = game:GetService("CoreGui"):FindFirstChild("ANORRLGui")
@@ -14,7 +14,7 @@ function doVisit()
 	player = game:GetService("Players"):CreateLocalPlayer({userid})
 	pcall(function() player.Name = "{username}" end)
 	player.CharacterAppearance = "{charapp}&placeId=0"
-	--player.ChatColor = Color3.fromHex("{colorhex}")
+	player.ChatColor = Color3.fromHex("{colorhex}")
 	if game:GetService("Players").CharacterAutoLoads then
 		player:LoadCharacter()
 	end

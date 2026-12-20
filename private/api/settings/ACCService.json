@@ -1,7 +1,6 @@
 {
     "FFlagDebugLocalACCServerConnection": "False",
 	"FFlagACCSupportCloudEdit": "True",
-	"FFlagEnableModuleScriptLoadingOnACC": "False",
 	"FFlagFindRightGripAttachment": "False",
 	"DFFlagScriptExecutionContextApi": "True",
 	"DFFlagCleanUpInterpolationTimestamps": "False",

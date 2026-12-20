@@ -3,8 +3,8 @@
 	use anorrl\Script;
 
 	/*
-	--visit:SetPing("http://{domain}/Game/ClientPresence.ashx?version=old&PlaceID=1818&LocationType=Studio", 120)
-	--game:HttpGet("http://{domain}/Game/Statistics.ashx?UserID=0&AssociatedCreatorID=0&AssociatedCreatorType=User&AssociatedPlaceID=1818")
+	--visit:SetPing("http://{gamedomain}/Game/ClientPresence.ashx?version=old&PlaceID=1818&LocationType=Studio", 120)
+	--game:HttpGet("http://{gamedomain}/Game/Statistics.ashx?UserID=0&AssociatedCreatorID=0&AssociatedCreatorType=User&AssociatedPlaceID=1818")
 	*/
 
 	set_content_type(ARLTYPEPLAIN);
@@ -22,7 +22,7 @@
 		exit_http(403);
 
 
-	$uploadurl = "{scheme}://{domain}/Data/Upload.ashx?assetid=".$place->id;
+	$uploadurl = "{scheme}://{gamedomain}/Data/Upload.ashx?assetid=".$place->id;
 	$placeid = $place->id;
 	$universeid = $place->universe;
 	$creatorid = $place->creator->id;

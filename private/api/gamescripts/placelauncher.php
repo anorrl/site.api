@@ -33,7 +33,7 @@
 		errorOut(1);
 
 	function createResponse(GameServer $server, GameSession $session) {
-		$domain = "api.".CONFIG->baseurl;
+		$domain = "assetgame.".CONFIG->baseurl;
 		$scheme = CONFIG->prefer_https ? "https" : "http";
 		$arbiter_pub_ip = CONFIG->arbiter->location->public;
 
@@ -66,7 +66,7 @@
 					"Id" => $place->id,
 					"Arguments" => [
 						$place->universe,
-						(CONFIG->prefer_https ? "https" : "https")."://".CONFIG->domain,
+						(CONFIG->prefer_https ? "https" : "https")."://".CONFIG->domain, // todo: check if this needs to be assetgame
 						$teamcreate,
 						$place->server_size,
 						false
@@ -183,7 +183,7 @@
 		}
 		elseif($_GET['request'] == "CloudEdit" && isset($_GET['placeId'])) {
 
-			$domain   = CONFIG->domain;
+			$domain   = "assetgame.".CONFIG->baseurl;
 			$scheme   = CONFIG->prefer_https ? "https" : "http";
 			$base_url = "$scheme://$domain/";
 			

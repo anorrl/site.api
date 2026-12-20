@@ -13,6 +13,10 @@
 	route('GET',      '/users/get-by-username', '/private/api/users/get-by-username.php');
 	route('GET',      '/users/emotes', '/private/api/users/get-emotes.php');
 	route('GET',      '/users/get-icon', '/private/api/users/get-icon.php');
+	route('GET',      '/users/[i:id]/friends', '/private/api/users/get-friends.php', false);
+
+	route('GET|POST', '/Data/Upload.ashx', '/private/api/ide/upload.php');
+	
 
 	route('GET|POST', '/ide/toolbox/items', '/private/api/toolbox/items.php');
 	route('GET|POST', '/IDE/Toolbox/Search', '/private/api/toolbox/search.php');
@@ -65,15 +69,14 @@
 	route('GET|POST', '/game/validate-machine', '/private/templates/responses/success.json');
 	route('GET|POST', '/mac-address/validate-machine', '/private/templates/responses/success.json');
 	
-	route("POST",     "/login/v1", "/private/api/login.php");
+	route("POST",     "/login/v1", "/private/api/authentication/login.php");
 	route('GET',      '/Login/Negotiate.ashx', '/private/api/authentication/negotiate.php');
 	route('GET',      '/Login/RequestAuth.ashx', '/private/api/authentication/requestauth.php');
 	route('GET',      '/login/RequestAuth.ashx', '/private/api/authentication/requestauth.php');
 	route('GET',      '/game/GetCurrentUser.ashx', '/private/api/authentication/getcurrentuser.php');
 	route('GET',      '/Game/GetCurrentUser.ashx', '/private/api/authentication/getcurrentuser.php');
 
-	route('GET',      '/game/logout.aspx', '/private/api/logout.php');
-	route('GET',      '/Game/logout.aspx', '/private/api/logout.php');
+	route('GET',      '/game/logout.aspx', '/private/api/authentication/logout.php');
 	
 	// kinda useless tbh
 	route('GET',      '/game/players/[*:id]', '/private/api/users/players.php');

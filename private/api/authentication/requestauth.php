@@ -1,6 +1,6 @@
 <?php
     
-	$domain = CONFIG->domain;
+	$domain = "assetgame.".CONFIG->baseurl;
 	$scheme = CONFIG->prefer_https ? "https" : "http";
 
     if(ARLAUTH) {

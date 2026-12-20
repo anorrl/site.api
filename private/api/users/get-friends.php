@@ -5,6 +5,9 @@
 	set_content_type(ARLTYPEJSON);
 	$user = User::FromID($id);
 
+	if(intval($_GET['page']) > 1)
+		die("{}");
+	
 	if($user != null) {
 		$friends = $user->getFriends();
 		$result = [];
