@@ -162,10 +162,11 @@
 
 				// what
 				if(!$server->active()) {
-					$server = $server->place->getAnActiveServer($user);
+					$place = $server->place;
+					$server = $place->getAnActiveServer($user);
 
 					if(!$server)
-						$server = startServer($server->place);
+						$server = startServer($place);
 				}
 			}
 
