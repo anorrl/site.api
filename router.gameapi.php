@@ -16,20 +16,6 @@
 
 	route('GET|POST', '/Data/Upload.ashx', '/private/api/ide/upload.php');
 	
-
-	route('GET|POST', '/ide/toolbox/items', '/private/api/toolbox/items.php');
-	route('GET|POST', '/IDE/Toolbox/Search', '/private/api/toolbox/search.php');
-	route('GET|POST', '/IDE/Toolbox/GetTotalNumberOfResults', '/private/api/toolbox/gettotalnumber.php');
-
-	route('GET|POST', '/Sets/SetHandler.ashx', '/private/api/sets/setshandler.php');
-
-	route('GET',      '/Game/Tools/ThumbnailAsset.ashx', '/private/thumbs/rawasset.php');
-	route('GET',      '/Thumbs/Avatar.ashx', '/private/thumbs/player.php');
-	route('GET',      '/thumbs/avatar.ashx', '/private/thumbs/player.php');
-	route('GET',      '/Thumbs/RawAsset.ashx', '/private/thumbs/rawasset.php');
-	route('GET',      '/Thumbs/Asset.ashx', '/private/thumbs/rawasset.php');
-	route('GET',      '/thumbnail/avatar-headshot', '/private/thumbs/headshot.php');
-
 	route('GET',      '/Game/LuaWebService/HandleSocialRequest.ashx', '/private/api/social/socialrequests.php');
 	route('GET|POST', '/game/PlaceLauncher.ashx', '/private/api/gamescripts/placelauncher.php');
 	route('GET|POST', '/Game/PlaceLauncher.ashx', '/private/api/gamescripts/placelauncher.php');
@@ -166,4 +152,16 @@
 	route('GET',      '/UserCheck/getrecommendedusername', '/private/api/mobile/getrecommendedusername.php');
 
 	route('GET',      '/asset', '/private/api/assetdeliverer.php');
+	
+	route("POST", "/server/[*:jobID]/renew",           "/private/api/gameservers/renewlease.php");
+	route("POST", "/server/[*:jobID]/close",                "/private/api/gameservers/close.php");
+	route("POST", "/server/[*:jobID]/remove/[i:player]",    "/private/api/gameservers/player/remove.php");
+	route("POST", "/server/[*:jobID]/validate/[i:player]",  "/private/api/gameservers/player/validate.php");
+
+	// todo: fix this shit
+	route("POST", "//server/[*:jobID]/renew",           "/private/api/gameservers/renewlease.php");
+	route("POST", "//server/[*:jobID]/close",                "/private/api/gameservers/close.php");
+	route("POST", "//server/[*:jobID]/remove/[i:player]",    "/private/api/gameservers/player/remove.php");
+	route("POST", "//server/[*:jobID]/validate/[i:player]",  "/private/api/gameservers/player/validate.php");
+
 ?>

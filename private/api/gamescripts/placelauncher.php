@@ -66,7 +66,8 @@
 					"Id" => $place->id,
 					"Arguments" => [
 						$place->universe,
-						(CONFIG->prefer_https ? "https" : "https")."://".CONFIG->domain, // todo: check if this needs to be assetgame
+						//(CONFIG->prefer_https ? "https" : "https")."://".CONFIG->domain, // todo: check if this needs to be assetgame
+						(CONFIG->prefer_https ? "https" : "https")."://assetgame.".CONFIG->baseurl,
 						$teamcreate,
 						$place->server_size,
 						false
