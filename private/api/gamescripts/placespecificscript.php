@@ -14,7 +14,6 @@
 		exit_http(403);
 
 	die(Script::load("placespecificscript")->sign([
-		"id" => $place->id,
-		"access" => CONFIG->access->key
+		"id" => $place->id
 	]));
 ?>

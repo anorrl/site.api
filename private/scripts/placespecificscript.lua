@@ -1,5 +1,5 @@
-game:GetService("Players"):SetSaveDataUrl("{scheme}://{gamedomain}/Persistence/SetBlob.ashx?placeid={id}&userid=%d&access={access}")
-game:GetService("Players"):SetLoadDataUrl("{scheme}://{gamedomain}/Persistence/GetBlob.ashx?placeid={id}&userid=%d&access={access}")
+game:GetService("Players"):SetSaveDataUrl("{scheme}://{gamedomain}/Persistence/SetBlob.ashx?placeid={id}&userid=%d")
+game:GetService("Players"):SetLoadDataUrl("{scheme}://{gamedomain}/Persistence/GetBlob.ashx?placeid={id}&userid=%d")
 
 game:GetService("Players").PlayerAdded:connectFirst(function(player)
 	player:LoadData()

@@ -3,7 +3,6 @@
 	// game apis
 	route('GET',      '/thumbs/', '/private/thumbs/index.php');
 	
-	//route('GET',      '//asset/', '/private/api/assetdeliverer.php');
 	route('GET',      '/asset/', '/private/api/assetdeliverer.php');
 	route('GET',      '/Asset/', '/private/api/assetdeliverer.php');
 	
@@ -46,19 +45,17 @@
 	route('GET',      '/Game/LoadPlaceInfo.ashx', '/private/api/gamescripts/loadplaceinfo.php');
 	route('GET',      '/game/join.ashx', '/private/api/gamescripts/join.php');
 
-	route('GET',      '/GetAllowedMD5Hashes/', '/private/api/authentication/getallowedmd5hashes.php');
-	route('GET',      '/GetAllowedSecurityKeys/', '/private/api/authentication/getallowedsecuritykeys.json');
+	route('GET',      '/GetAllowedMD5Hashes/',        '/private/api/authentication/getallowedmd5hashes.php');
+	route('GET',      '/GetAllowedSecurityKeys/',     '/private/api/authentication/getallowedsecuritykeys.json');
 	route('GET',      '/GetAllowedSecurityVersions/', '/private/api/authentication/getallowedsecurityversions.json');
 
-	route('GET',      '/Setting/QuietGet/AndroidAppSettings/', '/private/api/settings/ClientSettings.json');
-	route('GET',      '/Setting/QuietGet/ClientAppSettings/', '/private/api/settings/ClientSettings.json');
-	route('GET',      '/Setting/QuietGet/ClientSharedSettings/', '/private/api/settings/ClientSettings.json');
-	route('GET',      '/Setting/QuietGet/StudioAppSettings/', '/private/api/settings/ClientSettings.json');
-	route('GET',      '/Setting/QuietGet/ClientSettings/', '/private/api/settings/ClientSettings.json');
+	route('GET',      '/Setting/QuietGet/AndroidAppSettings/',   '/private/api/settings/ClientSettings.json');
+	route('GET',      '/Setting/QuietGet/ClientSharedSettings/', '/private/api/settings/ClientSharedSettings.json');
+	route('GET',      '/Setting/QuietGet/ClientSettings/',       '/private/api/settings/ClientSettings.json');
 
-	route('GET',      '/Setting/QuietGet/ACCService'.CONFIG->arbiter->key.'/', '/private/api/settings/ACCService.json');
+	route('GET',      '/Setting/QuietGet/ACCService'. CONFIG->arbiter->key.'/', '/private/api/settings/ACCService.json');
 	route('GET',      '/Setting/QuietGet/ACCSettings'.CONFIG->arbiter->key.'/', '/private/api/settings/ACCService.json');
-	route('GET',      '/Setting/QuietGet/WindowsBootstrapperSettings/', '/private/api/settings/Bootstrapper.json');
+	route('GET',      '/Setting/QuietGet/WindowsBootstrapperSettings/',       '/private/api/settings/Bootstrapper.json');
 	route('GET',      '/Setting/QuietGet/WindowsStudioBootstrapperSettings/', '/private/api/settings/Bootstrapper.json');
 
 	route('GET|POST', '/v1.0/MultiIncrement/', '/private/templates/responses/nothing.txt');
@@ -144,9 +141,6 @@
 	route('GET|POST', '/Game/MachineConfiguration.ashx', '/private/api/authentication/machineconfiguration.txt');
 
 	route('GET',      '/Game/Tools/InsertAsset.ashx', '/private/api/insertasset.php');
-
-	route('GET',      '/UploadMedia/PostImage.aspx', '/private/api/uploadmedia/postimage.php');
-	route('GET',      '/UploadMedia/UploadVideo.aspx', '/private/api/uploadmedia/uploadvideo.php');
 
 	route('GET|POST', '/moderation/v2/filtertext', '/private/api/moderation/filtertext.php');
 	route('GET|POST', '//moderation/filtertext/', '/private/api/moderation/filtertext.php');
