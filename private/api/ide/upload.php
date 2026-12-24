@@ -69,13 +69,34 @@
 						$recieveddata = gzdecode($recieveddata);
 					}
 
-					if($type == "model") {
-						$result = AssetUploader::UploadAsset($recieveddata, AssetType::MODEL, $name, $description, true, false);
+					$asset_type = match($type) {
+						"model" => AssetType::MODEL,
+						"hat" => AssetType::HAT,
+						default => null
+					};
+
+					if($type == "hat" && !isset($_GET['hattype']))
+						exit_http(500);
+
+					$asset_type = match(intval($_GET['hattype'])) {
+						0 => AssetType::HAIRACCESSORY,
+						1 => AssetType::FACEACCESSORY,
+						2 => AssetType::NECKACCESSORY,
+						3 => AssetType::SHOULDERACCESSORY,
+						4 => AssetType::FRONTACCESSORY,
+						5 => AssetType::BACKACCESSORY,
+						6 => AssetType::WAISTACCESSORY,
+						default => null
+					};
+
+					if(!$asset_type)
+						exit_http(500);
+
+					$result = AssetUploader::UploadAsset($recieveddata, $asset_type, $name, $description, true, false);
 						if(!$result['success'])
 							exit_http(500);
 						else
 							exit_http(200);
-					}
 
 
 					exit_http(502);
@@ -102,21 +123,22 @@
 					}
 
 					if($asset->type == AssetType::PLACE) {
-						$place = Place::FromID(intval($assetid));
-
-						if(($user != null && $place->isOwner($user)) || ClientDetector::HasAccess()) {
-							// If the user owns this asset, then allow publishing.
-							$result = AssetUploader::UpdateAsset($asset, $recieveddata, $asset->creator);
-
-							if(!$result['success']) {
-								exit_http(500, $result['reason']);
-							}
-							die("Uploaded successfully!");
-						} else {
-							exit_http(500, "So like you don't own this asset so can you not");
-						}
-						
+						$asset = Place::FromID(intval($assetid));
 					}
+
+					if(($user != null && $asset->isOwner($user)) || ClientDetector::HasAccess()) {
+						// If the user owns this asset, then allow publishing.
+						$result = AssetUploader::UpdateAsset($asset, $recieveddata, $asset->creator);
+
+						if(!$result['success']) {
+							exit_http(500, $result['reason']);
+						}
+						die("Uploaded successfully!");
+					} else {
+						exit_http(500, "So like you don't own this asset so can you not");
+					}
+						
+					
 					
 				}
 			}
