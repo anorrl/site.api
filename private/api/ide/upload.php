@@ -57,14 +57,13 @@
 					isset($_GET['ispublic']) &&
 					isset($_GET['commentsenabled'])
 				) {
-					$type = $_GET['type'];
-					$name = urldecode($_GET['name']);
-					$description = urldecode($_GET['description']);
-					$public = FunnyStrToBool($_GET['ispublic'] ?? "True");
+					$type             = $_GET['type'];
+					$name             = urldecode($_GET['name']);
+					$description      = urldecode($_GET['description']);
+					$public           = FunnyStrToBool($_GET['ispublic'] ?? "True");
 					$comments_enabled = FunnyStrToBool($_GET['commentsenabled'] ?? "True");
+					$recieveddata     = file_get_contents("php://input");
 
-					$recieveddata = file_get_contents("php://input");
-					//echo "parsed:".$recieveddata;
 					if(strlen(gzdecode($recieveddata)) != 0) {
 						$recieveddata = gzdecode($recieveddata);
 					}
@@ -75,19 +74,20 @@
 						default => null
 					};
 
-					if($type == "hat" && !isset($_GET['hattype']))
-						exit_http(500);
-
-					$asset_type = match(intval($_GET['hattype'])) {
-						0 => AssetType::HAIRACCESSORY,
-						1 => AssetType::FACEACCESSORY,
-						2 => AssetType::NECKACCESSORY,
-						3 => AssetType::SHOULDERACCESSORY,
-						4 => AssetType::FRONTACCESSORY,
-						5 => AssetType::BACKACCESSORY,
-						6 => AssetType::WAISTACCESSORY,
-						default => null
-					};
+					if($type == "hat") {
+						if(!isset($_GET['hattype']))
+							exit_http(500);
+						$asset_type = match(intval($_GET['hattype'])) {
+							0 => AssetType::HAIRACCESSORY,
+							1 => AssetType::FACEACCESSORY,
+							2 => AssetType::NECKACCESSORY,
+							3 => AssetType::SHOULDERACCESSORY,
+							4 => AssetType::FRONTACCESSORY,
+							5 => AssetType::BACKACCESSORY,
+							6 => AssetType::WAISTACCESSORY,
+							default => null
+						};
+					}
 
 					if(!$asset_type)
 						exit_http(500);
@@ -97,8 +97,7 @@
 							exit_http(500);
 						else
 							exit_http(200);
-
-
+					
 					exit_http(502);
 					
 					
@@ -122,9 +121,8 @@
 						error_log("decoding using gz for ".$asset->id);
 					}
 
-					if($asset->type == AssetType::PLACE) {
+					if($asset->type == AssetType::PLACE)
 						$asset = Place::FromID(intval($assetid));
-					}
 
 					if(($user != null && $asset->isOwner($user)) || ClientDetector::HasAccess()) {
 						// If the user owns this asset, then allow publishing.
@@ -137,9 +135,6 @@
 					} else {
 						exit_http(500, "So like you don't own this asset so can you not");
 					}
-						
-					
-					
 				}
 			}
 		}
