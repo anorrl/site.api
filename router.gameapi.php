@@ -32,8 +32,8 @@
 	route('GET',      '/game/join.ashx', '/private/api/gamescripts/join.php');
 
 	route('GET',      '/GetAllowedMD5Hashes/',        '/private/api/authentication/getallowedmd5hashes.php');
-	route('GET',      '/GetAllowedSecurityKeys/',     '/private/api/authentication/getallowedsecuritykeys.json');
-	route('GET',      '/GetAllowedSecurityVersions/', '/private/api/authentication/getallowedsecurityversions.json');
+	route('GET',      '/GetAllowedSecurityKeys/',     '/private/api/authentication/getallowedsecuritystuff.php');
+	route('GET',      '/GetAllowedSecurityVersions/', '/private/api/authentication/getallowedsecuritystuff.php');
 
 	route('GET',      '/Setting/QuietGet/AndroidAppSettings/',   '/private/api/settings/ClientSettings.json');
 	route('GET',      '/Setting/QuietGet/ClientSharedSettings/', '/private/api/settings/ClientSharedSettings.json');
@@ -153,15 +153,10 @@
 
 	route('GET',      '/asset', '/private/api/assetdeliverer.php');
 	
+	route('GET',      '/Thumbs/Asset.ashx', '/private/thumbs/rawasset.php');
+
 	route("POST", "/server/[*:jobID]/renew",           "/private/api/gameservers/renewlease.php");
 	route("POST", "/server/[*:jobID]/close",                "/private/api/gameservers/close.php");
 	route("POST", "/server/[*:jobID]/remove/[i:player]",    "/private/api/gameservers/player/remove.php");
 	route("POST", "/server/[*:jobID]/validate/[i:player]",  "/private/api/gameservers/player/validate.php");
-
-	// todo: fix this shit
-	route("POST", "//server/[*:jobID]/renew",           "/private/api/gameservers/renewlease.php");
-	route("POST", "//server/[*:jobID]/close",                "/private/api/gameservers/close.php");
-	route("POST", "//server/[*:jobID]/remove/[i:player]",    "/private/api/gameservers/player/remove.php");
-	route("POST", "//server/[*:jobID]/validate/[i:player]",  "/private/api/gameservers/player/validate.php");
-
 ?>
