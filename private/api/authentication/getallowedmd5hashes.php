@@ -3,6 +3,10 @@
 
 	use anorrl\Deployer;
 
+	$key = $_GET['apiKey'] ?? "null";
+	if(strcmp($key, CONFIG->arbiter->apikey) != 0)
+		exit_http(403);
+
 	$hash = Deployer::getLatestPlayerHash(true);
 
 	if(!$hash)
@@ -11,7 +15,7 @@
 	echo strtolower(json_encode([
 		"data" => [
 			$hash,
-			"F3422DEA4B50B79A33A10EB507E5184E"
+			"4172E290493519ABFA6C98A4704E8EFF"
 		]
 	]));
 ?>
