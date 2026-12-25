@@ -86,5 +86,5 @@
 	"DFIntTaskSchedularBatchErrorCalcFPS": "1200",
 	"DFIntTeleportExceptionInfluxHundredthsPercentage": "9000",
 	"DFIntThrottledVelocityThresholdTenths": "15",
-	"DFIntUserHttpAccessUserId0": "0",
+	"DFIntUserHttpAccessUserId0": "0"
 }
