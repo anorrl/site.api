@@ -57,7 +57,7 @@
 			$user_name = $player->name;
 			$user_id = $player->id;
 			$user_age = $player->getAccountAge();
-			$session_id = $sessionDetails->id; //base64_encode($player->security_key);
+			$session_id = $sessionDetails->id;
 			$user_ticket = $sessionDetails->getTicket();
 			$anorrl_place = true;
 			$place_id = $place->id;
@@ -65,7 +65,7 @@
 			$place_creator_id = $place->creator->id;
 			$unknown = false;
 			$game_id = $serverDetails->jobid;
-			$ping_url = "{scheme}://{gamedomain}/Game/GamerPinger.ashx?serverID={$serverDetails->id}&jobID={$game_id}";
+			//$ping_url = "{scheme}://{gamedomain}/Game/GamerPinger.ashx?serverID={$serverDetails->id}&jobID={$game_id}";
 			$place_chat_type = $place->chat_option->internallabel();
 			$character_fetch_url = $player->getCharacterFetchURL();
 		}
