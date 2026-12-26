@@ -28,7 +28,6 @@
 	"FFlagFFlagPGSMaxAccelerationFix": "True",
 	"FFlagFilterDoublePass": "False",
 	"FFlagFilterSinglePass": "True",
-	"FFlagFindRightGripAttachment": "False",
 	"FFlagFixBulletGJKOptimization": "True",
 	"FFlagFixColorSettingsCancel": "True",
 	"FFlagFixMeshOffset": "True",
