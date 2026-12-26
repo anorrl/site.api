@@ -5,6 +5,7 @@
 	use anorrl\GameServer;
 	use anorrl\GameSession;
 	use anorrl\User;
+	use anorrl\Session;
 	use anorrl\utilities\Arbiter;
 	use anorrl\utilities\ClientDetector;
 	
@@ -108,6 +109,15 @@
 	// gender=
 	// isTeleport=false
 
+	$ticket_shite = null;
+	if(isset(CONFIG->arbiter->hackyticket) && CONFIG->arbiter->hackyticket) {
+		$ticket_shite = $_GET['ticket'] ?? null;
+		if($ticket_shite)
+			$ticket_shite = base64_decode($_GET['ticket']);
+
+		Session::setCookies($ticket_shite ? $ticket_shite : "what the deuce??");
+	}
+
 	if(isset($_GET['request'])) {
 		if(
 			(isset($_GET['placeId']) || isset($_GET['serverId'])) &&
@@ -119,6 +129,9 @@
 			$server = null;
 						
 			$user = SESSION ? SESSION->user : null;
+
+			if(!$user && $ticket_shite)
+				$user = User::FromSecurityKey($ticket_shite);
 
 			if(!$user || $user && $user->isBanned())
 				errorOut(1);
