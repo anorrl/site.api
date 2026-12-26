@@ -15,7 +15,7 @@
 		$place = Place::FromID(intval($_GET['PlaceID']));
 
 		if($user && $badge && $place) {
-			if($badge->relatedasset->id == $place->id) {
+			if($badge->universe == $place->universe) {
 				if($badge->awardTo($user)) {
 					die("You won {$badge->creator->name}'s '$badge->name' award!");
 				}
