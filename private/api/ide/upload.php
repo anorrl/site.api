@@ -28,17 +28,9 @@
 			$assetid = intval($_GET['assetid']);
 
 			if($assetid == 0 && $user != null) {
-				// Publish new item
-				
-				$timer = 31;
-				if($user->getLatestAssetUploaded() != null) {
-					$difference = Utilities::GetSecondsElapsedFrom($user->getLatestAssetUploaded()->created_at);
-					$timer = $difference;
-				}
+				// Publish new item#
 
-				if($timer < 30) {
-					exit_http(501, "You are uploading too many assets! Wait a bit!");
-				}
+				// REMOVE TIMER CUZ IDGAF
 
 				/*
 					type
@@ -71,6 +63,8 @@
 					$asset_type = match($type) {
 						"model" => AssetType::MODEL,
 						"hat" => AssetType::HAT,
+						"emote" => AssetType::EMOTE,
+						"anim" => AssetType::ANIMATION,
 						default => null
 					};
 
