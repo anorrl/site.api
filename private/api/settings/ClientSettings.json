@@ -1,4 +1,5 @@
 {
+	"FFlagRetryWhenCloudEditEnabledEndpointFails": "True",
 	"DFFlagForceEnableRetinaOnTypesetters": "True",
 	"FFlagUseAssetGameSubdomainForGetCurrentUser": "True",
 	"FFlagSetCoreMoveChat": "True",
